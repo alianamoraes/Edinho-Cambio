@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ── Brand palette ─────────────────────────── */
+  --color-brand-yellow:      #F5A800;
+  --color-brand-yellow-soft: #FCC84A;
+  --color-brand-black:       #0C0C0C;
+  --color-brand-graphite:    #161616;
+  --color-brand-surface:     #1F1F1F;
+  --color-brand-border:      #2A2A2A;
+  --color-brand-muted:       #6B7280;
+  --color-brand-light:       #FAFAFA;
+  --color-brand-soft:        #F4F4F5;
+  --color-brand-soft-border: #E4E4E7;
+
+  /* ── Typography ────────────────────────────── */
+  --font-sans:    "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+
+  /* ── Keyframes ─────────────────────────────── */
+  --animate-fade-up: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Dark mode (default) */
+  html, html.dark {
+    background-color: #0C0C0C;
+    color: #E5E5E5;
+  }
+
+  /* Light mode */
+  html.light {
+    background-color: #FAFAFA;
+    color: #1A1A1A;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* ─── Scroll-reveal utility ─────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+      transform 0.65s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Thin accent line used before section labels */
+  .rule {
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: var(--color-brand-yellow);
+    margin-bottom: 0.75rem;
+  }
+}
